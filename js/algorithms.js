@@ -29,21 +29,30 @@ function quick(input){
   (function sort(l,h){
     if(l>h)return;
     if(l===h){done.add(a[l].id);add(`${a[l].v} is alone, so it is in place.`,1,{range:[l,h]});return;}
-    const p=a[h]; let i=l;
-    const o=(extra,j)=>{const ptr={};if(a[i])ptr[a[i].id]='i';if(j!=null)ptr[a[j].id]=(ptr[a[j].id]?'i j':'j');ptr[p.id]='PIVOT';
+    const p=a[l]; let i=l+1, j=h;
+    const o=(extra={})=>{const ptr={};if(i<=h&&a[i])ptr[a[i].id]='i';if(j>l&&j<=h&&a[j])ptr[a[j].id]=ptr[a[j].id]?'i j':'j';ptr[p.id]='PIVOT';
       return {range:[l,h],ptr,hi:{...extra,[p.id]:'pivot'}};};
-    add(`Pivot is ${p.v} (last element of this part).`,2,o({}));
-    for(let j=l;j<h;j++){
-      s.c++; add(`Is ${a[j].v} smaller than pivot ${p.v}?`,3,o(hi('compare',j),j));
-      if(a[j].v<p.v){
-        if(i!==j){const m=`Yes. Swap ${a[j].v} with ${a[i].v}.`;swap(i,j);add(m,4,o(hi('swap',i,j),j));}
-        else add(`Yes. ${a[j].v} is already on the small side.`,4,o({},j));
-        i++;
+    add(`Pivot is ${p.v} (first element). Set i = ${i}, j = ${j}.`,2,o());
+    while(i<=j){
+      while(i<=j){
+        s.c++;
+        if(a[i].v<=p.v){add(`${a[i].v} ≤ pivot ${p.v}, move i right.`,3,o(hi('compare',i)));i++;}
+        else{add(`${a[i].v} > pivot ${p.v}, stop i here.`,3,o(hi('compare',i)));break;}
+      }
+      while(i<=j){
+        s.c++;
+        if(a[j].v>p.v){add(`${a[j].v} > pivot ${p.v}, move j left.`,3,o(hi('compare',j)));j--;}
+        else{add(`${a[j].v} ≤ pivot ${p.v}, stop j here.`,3,o(hi('compare',j)));break;}
+      }
+      if(i<j){
+        const m=`Swap ${a[i].v} (at i) with ${a[j].v} (at j).`;
+        swap(i,j);add(m,4,o(hi('swap',i,j)));i++;j--;
       }
     }
-    if(i!==h){const o=a[i];swap(i,h);done.add(p.id);add(`Pivot ${p.v} swaps with ${o.v} into its final place.`,5,{range:[l,h],ptr:{[p.id]:'PIVOT'},hi:{[p.id]:'swap',[o.id]:'swap'}});}
+    add('Pointers crossed (i > j).',3,o());
+    if(j!==l){const disp=a[j];swap(l,j);done.add(p.id);add(`Pivot ${p.v} swaps with ${disp.v} into its final place.`,5,{range:[l,h],ptr:{[p.id]:'PIVOT'},hi:{[p.id]:'swap',[disp.id]:'swap'}});}
     else{done.add(p.id);add(`Pivot ${p.v} is already in its final place.`,5,{range:[l,h],ptr:{[p.id]:'PIVOT'}});}
-    sort(l,i-1); sort(i+1,h);
+    sort(l,j-1); sort(j+1,h);
   })(0,a.length-1);
   add('Sorted!',6); return steps;
 }
@@ -52,6 +61,7 @@ function merge(input){
   const snap=o=>({groups:groups.slice(),...o});
   add('Ready. Press Play or Next.',0);
   (function sort(l,h,d){
+    if(l>h)return;
     groups.push([l,h,d]);
     if(l===h){add(`${a[l].v} is a single item, already sorted.`,1,snap({range:[l,h]}));return;}
     const m=(l+h)>>1;
@@ -78,6 +88,7 @@ function merge(input){
     if(l===0&&h===a.length-1)out.forEach(x=>done.add(x.id));
     add(`Merged run [${l}–${h}] returns to the main row.`,7,snap({range:[l,h]}));
   })(0,a.length-1,0);
+  if(a.length===1)done.add(a[0].id);
   add('Sorted!',8); return steps;
 }
 const ALG={bubble,quick,merge};

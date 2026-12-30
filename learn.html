@@ -182,29 +182,29 @@
                 <h3>How It Works &amp; Visual Steps</h3>
                 <ol class="learn-steps">
                     <li>
-                        <div class="learn-step-label"><span class="learn-step-num">1</span><span>Choose the last value
-                                as pivot.</span></div>
-                        <div class="mini"><i style="height:38px">5</i><i style="height:20px">2</i><i
+                        <div class="learn-step-label"><span class="learn-step-num">1</span><span>Choose the first value
+                                as pivot and place i at low + 1, j at high.</span></div>
+                        <div class="mini"><i style="height:38px;--c:var(--pivot)">5</i><i style="height:20px">2</i><i
                                 style="height:32px">4</i><i style="height:14px">1</i><i
-                                style="height:26px;--c:var(--pivot)">3</i></div>
+                                style="height:26px">3</i></div>
                     </li>
                     <li>
-                        <div class="learn-step-label"><span class="learn-step-num">2</span><span>Move smaller values to
-                                the left.</span></div>
-                        <div class="mini"><i style="height:20px;--c:var(--swap)">2</i><i
-                                style="height:14px;--c:var(--swap)">1</i><i style="height:32px">4</i><i
-                                style="height:38px">5</i><i style="height:26px;--c:var(--pivot)">3</i></div>
+                        <div class="learn-step-label"><span class="learn-step-num">2</span><span>Move i right while
+                                ≤ pivot and j left while &gt; pivot; swap when i &lt; j.</span></div>
+                        <div class="mini"><i style="height:38px;--c:var(--pivot)">5</i><i
+                                style="height:20px;--c:var(--compare)">2</i><i style="height:32px">4</i><i
+                                style="height:14px">1</i><i style="height:26px;--c:var(--compare)">3</i></div>
                     </li>
                     <li>
-                        <div class="learn-step-label"><span class="learn-step-num">3</span><span>Put the pivot between
-                                the two groups.</span></div>
-                        <div class="mini"><i style="height:20px">2</i><i style="height:14px">1</i><i
-                                style="height:26px;--c:var(--sorted)">3</i><i style="height:38px">5</i><i
-                                style="height:32px">4</i></div>
+                        <div class="learn-step-label"><span class="learn-step-num">3</span><span>When i and j cross,
+                                swap the pivot with element j.</span></div>
+                        <div class="mini"><i style="height:26px">3</i><i style="height:20px">2</i><i
+                                style="height:32px">4</i><i style="height:14px">1</i><i
+                                style="height:38px;--c:var(--sorted)">5</i></div>
                     </li>
                     <li>
-                        <div class="learn-step-label"><span class="learn-step-num">4</span><span>Do the same for each
-                                side.</span></div>
+                        <div class="learn-step-label"><span class="learn-step-num">4</span><span>Recursively sort the
+                                left and right sides of the pivot.</span></div>
                         <div class="mini"><i style="height:14px;--c:var(--sorted)">1</i><i
                                 style="height:20px;--c:var(--sorted)">2</i><i
                                 style="height:26px;--c:var(--sorted)">3</i><i
@@ -217,14 +217,15 @@
             <div class="learn-grid">
                 <div class="learn-block">
                     <h3>Step-by-Step Example: 5, 2, 4, 1, 3</h3>
-                    <p>Pivot 3 gives 2, 1, 3, 5, 4. Sorting the left (2, 1) gives 1, 2. Sorting the right (5, 4) gives
-                        4, 5.</p>
+                    <p>Pivot 5 (first element) scans to the end and swaps with 3, giving 3, 2, 4, 1, 5. On the left
+                        (3, 2, 4, 1), pivot 3 swaps 4 with 1, then swaps with 1 to give 1, 2, 3, 4. Final: 1, 2, 3, 4,
+                        5.</p>
                 </div>
                 <div class="learn-block">
                     <h3>Best &amp; Worst Case</h3>
                     <p><strong>Best / Average — O(n log n):</strong> Balanced partitions cut the problem roughly in half
                         each time. <strong>Worst case — O(n²):</strong> Picking the smallest or largest pivot repeatedly
-                        (e.g. an already sorted list with last-element pivot) creates unbalanced splits.</p>
+                        (e.g. an already sorted list with first-element pivot) creates unbalanced splits.</p>
                 </div>
             </div>
 

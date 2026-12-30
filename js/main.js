@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const CODE={bubble:['start','for each pass','  compare a[j], a[j+1]','  if left > right: swap','  last one is fixed','  no swaps: stop','done'],
-quick:['start','if one item: done','pivot = last item','for j: a[j] < pivot?','  swap a[i], a[j]; i++','put pivot at i','done'],
+quick:['start','if one item: done','pivot = a[l]; i = l+1; j = h','while i <= j: scan i →, ← j','  swap a[i], a[j]','swap a[l], a[j] (pivot)','done'],
 merge:['mergeSort(a, l, h)','  if l == h: return','  m = floor((l + h) / 2)','  L = a[l..m], R = a[m+1..h]','  compare L[i], R[j]','    out.push(smaller)','  out.push(remaining)','  a[l..h] = out','return a // sorted']};
 let algo='bubble',arr=[42,17,63,8,29,51,5,36],last=-1;
 const limit=()=>algo==='merge'?10:12;
