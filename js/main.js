@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const CODE={bubble:['start','for each pass','  compare a[j], a[j+1]','  if left > right: swap','  last one is fixed','  no swaps: stop','done'],
 quick:['start','if one item: done','pivot = last item','for j: a[j] < pivot?','  swap a[i], a[j]; i++','put pivot at i','done'],
-merge:['start','one item: return','split in middle','start merging','  compare fronts','  take the smaller','  copy the rest','copy back','done']};
+merge:['mergeSort(a, l, h)','  if l == h: return','  m = floor((l + h) / 2)','  L = a[l..m], R = a[m+1..h]','  compare L[i], R[j]','    out.push(smaller)','  out.push(remaining)','  a[l..h] = out','return a // sorted']};
 let algo='bubble',arr=[42,17,63,8,29,51,5,36],last=-1;
 const limit=()=>algo==='merge'?10:12;
 function parse(t){const p=t.trim().split(/[\s,]+/).map(Number);
