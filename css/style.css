@@ -1,0 +1,32 @@
+:root{color-scheme:dark;--bg:#0B1020;--card:#131A2E;--raised:#1B2440;--border:#26314F;--text:#E8ECF8;--muted:#9AA6C7;--accent:#6C8CFF;--bar:#4F7CFF;--compare:#FFC857;--swap:#FF5C7A;--pivot:#B57BFF;--sorted:#2EE6A6;--left:#22D3EE;--right:#FB923C}
+:root.light{color-scheme:light;--bg:#F5F7FF;--card:#fff;--raised:#EDF0FC;--border:#DDE3F5;--text:#14182B;--muted:#525C7A;--accent:#3B5BDB;--bar:#3B5BDB;--compare:#F59E0B;--swap:#E11D48;--pivot:#8B5CF6;--sorted:#10B981;--left:#0891B2;--right:#EA580C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:8px 12px calc(150px + env(safe-area-inset-bottom))}
+header,.row{display:flex;gap:8px;align-items:center}header h1{font-size:20px;margin:0;flex:1}a{color:var(--accent)}
+button,select,input,.btn{min-height:48px;background:var(--raised);color:var(--text);border:1px solid var(--border);border-radius:12px;font:inherit;padding:0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+input{flex:1;min-width:0}.tabs{margin:8px 0}.tabs button{flex:1}.tabs .on,#play{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+[hidden]{display:none!important}#err{color:var(--swap)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:8px 0}
+#caption{min-height:84px}#next{color:var(--muted);font-size:14px}
+#stage{position:relative;height:clamp(180px,calc(100dvh - 460px),360px)}
+#band{position:absolute;top:0;bottom:0;background:var(--raised);border-radius:8px}
+.bar{position:absolute;top:0;left:0;text-align:center;transition:opacity .15s}
+.b{--c:var(--bar);background:linear-gradient(color-mix(in srgb,var(--c),white 12%),var(--c));border-radius:8px 8px 4px 4px;color:#06101f;font-size:13px;transition:background-color .15s}
+.light .b{color:#fff}.light .compare .b{color:#14182B}
+.tag{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50%;font-size:11px;font-weight:700;white-space:nowrap;z-index:2}
+.compare .b{--c:var(--compare);outline:3px solid var(--text)}.swap .b{--c:var(--swap);box-shadow:0 0 14px var(--swap)}
+.pivot .b{--c:var(--pivot)}.sorted .b{--c:var(--sorted)}.left .b{--c:var(--left)}.right .b{--c:var(--right)}.dim{opacity:.35}
+#splits{display:grid;gap:2px}#splits i{border:solid var(--muted);border-width:0 1px 1px;font:normal 10px system-ui;text-align:center;margin:0 2px}
+.legend{font-size:12px;color:var(--muted);white-space:nowrap;overflow-x:auto;padding-bottom:6px}.legend b{color:var(--c)}
+#controls{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+#controls .row{justify-content:center}#controls button,#controls select{min-width:48px}#play{width:72px}#seek{width:100%}#count{font-size:12px;text-align:center}
+summary{min-height:32px;cursor:pointer}#code{font-family:monospace;white-space:pre;overflow-x:auto}#code .on,#log .on{background:var(--accent);color:var(--bg)}
+#log{max-height:240px;overflow:auto;padding-left:0;list-style-position:inside}#log li{cursor:pointer;padding:6px;border-radius:6px}
+@media(min-width:900px){main{padding-bottom:24px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}#stage{height:420px}#controls{position:static;border:1px solid var(--border);border-radius:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}.mini{display:flex;align-items:end;gap:4px;height:56px}.mini i{width:28px;background:var(--bar);border-radius:4px 4px 0 0;font:normal 12px/14px system-ui;text-align:center;color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:8px}.stats span{background:var(--raised);padding:8px;border-radius:8px}.scroll{overflow-x:auto}td,th{border:1px solid var(--border);padding:8px;white-space:nowrap}
+@media(max-width:480px){.tag{font-size:9px}.b{font-size:11px}}
+@media(max-height:480px){main{padding-bottom:16px}#controls{position:static;border:1px solid var(--border);border-radius:14px}#caption{min-height:56px}}
+@media(max-width:899px){.merge #stage{height:clamp(150px,calc(100dvh - 500px),360px)}.merge #splits i{line-height:11px}}
