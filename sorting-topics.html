@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>CodeMotion — Sorting Algorithms</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>CodeMotion</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="sorting-topics.html" aria-current="page">Sorting</a>
+        <a class="hide-xs" href="learn.html">Learn</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-btn" onclick="theme()" aria-label="Change theme">Toggle theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-top">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="cur">Sorting</span>
+      </nav>
+      <a class="back-link" href="index.html">← Back to Home</a>
+    </div>
+
+    <div class="page-hero">
+      <h1>Master Sorting Algorithms</h1>
+      <p>Learn how different sorting algorithms organize data, understand their logic, and visualize every operation.</p>
+    </div>
+
+    <div class="algo-grid">
+      <article class="algo-card">
+        <div class="algo-card-top">
+          <h2>Bubble Sort</h2>
+          <span class="badge badge-available">Available</span>
+        </div>
+        <div class="algo-visual" aria-hidden="true">
+          <i style="height:46%;--c:var(--compare)"></i>
+          <i style="height:30%;--c:var(--compare)"></i>
+          <i style="height:64%;--c:var(--bar)"></i>
+          <i style="height:52%;--c:var(--bar)"></i>
+          <i style="height:82%;--c:var(--sorted)"></i>
+          <i style="height:98%;--c:var(--sorted)"></i>
+        </div>
+        <p>Repeatedly compare adjacent items and push the largest unsorted value to the end of the array.</p>
+        <ul class="algo-points">
+          <li>Compare neighboring elements.</li>
+          <li>Swap elements when they are in the wrong order.</li>
+          <li>Stops early when a full pass makes no swaps.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Avg: O(n²)</span>
+          <span class="chip">Space: O(1)</span>
+          <span class="chip">Stable</span>
+        </div>
+        <div class="algo-actions">
+          <a class="btn btn-secondary" href="learn.html?algo=bubble">Learn</a>
+          <a class="btn btn-primary" href="sorting.html?algo=bubble">Simulate</a>
+        </div>
+      </article>
+
+      <article class="algo-card">
+        <div class="algo-card-top">
+          <h2>Quick Sort</h2>
+          <span class="badge badge-available">Available</span>
+        </div>
+        <div class="algo-visual" aria-hidden="true">
+          <i style="height:32%;--c:var(--bar)"></i>
+          <i style="height:24%;--c:var(--swap)"></i>
+          <i style="height:54%;--c:var(--pivot)"></i>
+          <i style="height:88%;--c:var(--compare)"></i>
+          <i style="height:72%;--c:var(--bar)"></i>
+          <i style="height:96%;--c:var(--bar)"></i>
+        </div>
+        <p>Pick a pivot, move smaller values to its left and larger values to its right, then repeat on each side.</p>
+        <ul class="algo-points">
+          <li>Understand Lomuto pivot selection.</li>
+          <li>Partition values around the pivot.</li>
+          <li>Recursively sort left and right subarrays.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Avg: O(n log n)</span>
+          <span class="chip">Space: O(log n)</span>
+          <span class="chip">Unstable</span>
+        </div>
+        <div class="algo-actions">
+          <a class="btn btn-secondary" href="learn.html?algo=quick">Learn</a>
+          <a class="btn btn-primary" href="sorting.html?algo=quick">Simulate</a>
+        </div>
+      </article>
+
+      <article class="algo-card">
+        <div class="algo-card-top">
+          <h2>Merge Sort</h2>
+          <span class="badge badge-available">Available</span>
+        </div>
+        <div class="algo-visual" aria-hidden="true">
+          <i style="height:38%;--c:var(--left)"></i>
+          <i style="height:68%;--c:var(--left)"></i>
+          <i style="height:92%;--c:var(--left)"></i>
+          <i style="height:26%;--c:var(--right)"></i>
+          <i style="height:54%;--c:var(--right)"></i>
+          <i style="height:80%;--c:var(--right)"></i>
+        </div>
+        <p>Recursively split the list into halves until single items remain, then merge sorted halves back together.</p>
+        <ul class="algo-points">
+          <li>Divide the array into two halves.</li>
+          <li>Sort smaller subarrays down to size one.</li>
+          <li>Merge sorted runs in guaranteed time.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Avg: O(n log n)</span>
+          <span class="chip">Space: O(n)</span>
+          <span class="chip">Stable</span>
+        </div>
+        <div class="algo-actions">
+          <a class="btn btn-secondary" href="learn.html?algo=merge">Learn</a>
+          <a class="btn btn-primary" href="sorting.html?algo=merge">Simulate</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="section" style="padding-bottom:8px">
+      <div class="section-head">
+        <h2>At a Glance</h2>
+        <p>Compare time complexity, extra memory usage, and stability side by side.</p>
+      </div>
+      <div class="card scroll" style="padding:0">
+        <table>
+          <thead>
+            <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Extra Space</th><th>Stable</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Bubble Sort</strong></td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+            <tr><td><strong>Quick Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n) to O(n)</td><td>No</td></tr>
+            <tr><td><strong>Merge Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>CodeMotion</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="sorting-topics.html">Sorting</a>
+        <a href="learn.html">Learn</a>
+        <a href="sorting.html">Simulator</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

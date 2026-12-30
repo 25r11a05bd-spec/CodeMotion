@@ -1,1 +1,137 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Codemation</title><link rel="icon" href="data:,"><script>if(new URLSearchParams(location.search).has('algo'))location.replace('sorting.html'+location.search);</script><link rel="stylesheet" href="css/style.css"><script src="js/theme.js"></script><script defer src="js/home.js"></script></head><body class="home"><main><header><h1>Codemation</h1><button onclick="theme()" aria-label="Change theme">◐</button></header><h2 class="hero">What do you want to learn?</h2><div class="topics" id="topics"></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>CodeMotion — Interactive DSA Learning Platform</title>
+  <link rel="icon" href="data:,">
+  <script>if(new URLSearchParams(location.search).has('algo'))location.replace('sorting.html'+location.search);</script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script defer src="js/home.js"></script>
+</head>
+<body class="home">
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>CodeMotion</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="#topics">Topics</a>
+        <a class="hide-xs" href="#how">How it works</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-btn" onclick="theme()" aria-label="Change theme">Toggle theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Interactive DSA Lab</span>
+        <h1>Learn Algorithms. Visualize Logic. Master DSA.</h1>
+        <p class="lead">Explore data structures and algorithms through interactive visualizations, step-by-step explanations, and hands-on experimentation.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#topics">Explore Algorithms →</a>
+          <a class="btn btn-ghost btn-lg" href="sorting-topics.html">Browse Sorting</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="preview-head">
+          <span class="preview-dots"><i></i><i></i><i></i></span>
+          <span>sorting / preview</span>
+        </div>
+        <div class="preview-bars">
+          <span style="height:28%" class="is-sorted">8</span>
+          <span style="height:44%" class="is-sorted">17</span>
+          <span style="height:68%" class="is-compare">36</span>
+          <span style="height:56%" class="is-swap">29</span>
+          <span style="height:84%">51</span>
+          <span style="height:98%">63</span>
+          <span style="height:52%" class="is-pivot">27</span>
+        </div>
+        <div class="preview-caption">
+          <span>Compare · Swap · Partition · Merge</span>
+          <span class="chip">O(n log n)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="topics">
+      <div class="section-head">
+        <h2>Explore Learning Paths</h2>
+        <p>Explore sorting algorithms with step-by-step explanations and interactive visualizations.</p>
+      </div>
+      <div class="topics" id="topics-grid"></div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-head">
+        <h2>How CodeMotion Works</h2>
+        <p>A focused three-step loop built to make abstract algorithm logic click.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>Understand</h3>
+          <p>Read clear explanations, real-life analogies, worked examples, and time/space complexity breakdowns.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>Visualize</h3>
+          <p>Watch every comparison, swap, pivot placement, and merge run unfold with synchronized pseudocode and step logs.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>Experiment</h3>
+          <p>Enter your own numbers, scrub forward and backward to any step, adjust playback speed, and test edge cases.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Built for Focused Learning</h2>
+        <p>Practical tools designed for students studying on phones, tablets, and laptops.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3>Step-by-Step Control</h3>
+          <p>Play, pause, step forward or backward, scrub the timeline slider, or jump directly from the step log.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Synced Code &amp; Log</h3>
+          <p>Every visual move highlights the matching pseudocode line and writes a clear explanation alongside live counts.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Custom Test Inputs</h3>
+          <p>Try sorted, reversed, duplicate, or random arrays directly, or share exact states with query links.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Mobile-First &amp; Accessible</h3>
+          <p>Touch-friendly controls, dark and light themes, keyboard shortcuts, and full reduced-motion support.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>CodeMotion</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="sorting-topics.html">Sorting</a>
+        <a href="learn.html">Learn</a>
+        <a href="sorting.html">Simulator</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,1 +1,359 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Codemation — Learn sorting</title><link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"><script src="js/theme.js"></script></head><body><main><header><h1>Codemation</h1><button onclick="theme()" aria-label="Change theme">◐</button><a href="index.html">Home</a><a href="sorting.html">Simulator</a></header><div class="row"><a class="btn" href="#bubble">Bubble</a><a class="btn" href="#quick">Quick</a><a class="btn" href="#merge">Merge</a></div><section class="card" id="bubble"><h2>Bubble sort</h2><p><b>Compare neighbours and push the biggest to the end.</b></p><p>Real life: heavier things sinking to one end, one swap at a time.</p><h3>How it moves</h3><ol><li>Look at the first two numbers.<div class="mini"><i style="height:38px">5</i><i style="height:20px">2</i><i style="height:32px">4</i></div></li><li>If the left one is bigger, swap them.<div class="mini"><i style="height:20px">2</i><i style="height:38px">5</i><i style="height:32px">4</i></div></li><li>Move one place right and repeat.<div class="mini"><i style="height:20px">2</i><i style="height:32px">4</i><i style="height:38px">5</i></div></li><li>After each pass the biggest is fixed. Stop when a pass has no swaps.<div class="mini"><i style="height:20px">2</i><i style="height:32px">4</i><i style="height:38px">5</i></div></li></ol><h3>Example: 5, 2, 4, 1, 3</h3><p>Pass 1: 2,4,1,3,5. Pass 2: 2,1,3,4,5. Pass 3: 1,2,3,4,5. Pass 4: no swaps, stop.</p><div class="stats"><span>Best: O(n)</span><span>Average: O(n²)</span><span>Worst: O(n²)</span><span>Extra space: O(1)</span><span>Stable: Yes</span></div><p>When to use: small or nearly sorted lists, and learning.</p><a class="btn" href="sorting.html?algo=bubble&arr=5,2,4,1,3">Try it in the simulator</a></section><section class="card" id="quick"><h2>Quick sort</h2><p><b>Pick a pivot, put smaller values left and bigger values right.</b></p><p>Real life: lining up by height around one chosen student.</p><h3>How it moves</h3><ol><li>Choose the last value as pivot.<div class="mini"><i style="height:38px">5</i><i style="height:20px">2</i><i style="height:32px">4</i><i style="height:14px">1</i><i style="height:26px">3</i></div></li><li>Move smaller values to the left.<div class="mini"><i style="height:20px">2</i><i style="height:14px">1</i><i style="height:32px">4</i><i style="height:38px">5</i><i style="height:26px">3</i></div></li><li>Put the pivot between the two groups.<div class="mini"><i style="height:20px">2</i><i style="height:14px">1</i><i style="height:26px">3</i><i style="height:38px">5</i><i style="height:32px">4</i></div></li><li>Do the same for each side.<div class="mini"><i style="height:14px">1</i><i style="height:20px">2</i><i style="height:26px">3</i><i style="height:32px">4</i><i style="height:38px">5</i></div></li></ol><h3>Example: 5, 2, 4, 1, 3</h3><p>Pivot 3 gives 2,1,3,5,4. Sorting the left (2,1) gives 1,2. Sorting the right (5,4) gives 4,5.</p><div class="stats"><span>Best: O(n log n)</span><span>Average: O(n log n)</span><span>Worst: O(n²)</span><span>Extra space: O(log n) average, O(n) worst</span><span>Stable: No</span></div><p>When to use: large lists in memory when average speed matters.</p><a class="btn" href="sorting.html?algo=quick&arr=5,2,4,1,3">Try it in the simulator</a></section><section class="card" id="merge"><h2>Merge sort</h2><p><b>Split into halves, then merge the sorted halves.</b></p><p>Real life: combining two sorted piles of exam papers.</p><h3>How it moves</h3><ol><li>Split in the middle.<div class="mini"><i style="height:38px">5</i><i style="height:20px">2</i><i style="height:32px">4</i></div></li><li>Keep splitting until each part has one item.<div class="mini"><i style="height:38px">5</i><i style="height:20px">2</i></div></li><li>Compare the front items and take the smaller.<div class="mini"><i style="height:20px">2</i><i style="height:38px">5</i></div></li><li>Keep merging until one list remains.<div class="mini"><i style="height:20px">2</i><i style="height:32px">4</i><i style="height:38px">5</i></div></li></ol><h3>Example: 5, 2, 4, 1, 3</h3><p>Split 5,2,4 | 1,3. Left becomes 2,4,5 and right becomes 1,3. Merged: 1,2,3,4,5.</p><div class="stats"><span>Best: O(n log n)</span><span>Average: O(n log n)</span><span>Worst: O(n log n)</span><span>Extra space: O(n)</span><span>Stable: Yes</span></div><p>When to use: when you need guaranteed speed or a stable order.</p><a class="btn" href="sorting.html?algo=merge&arr=5,2,4,1,3">Try it in the simulator</a></section><div class="card scroll"><h2>Compare</h2><table><tr><th>Sort<th>Best<th>Average<th>Worst<th>Space<th>Stable<tr><td>Bubble<td>O(n)<td>O(n²)<td>O(n²)<td>O(1)<td>Yes<tr><td>Quick<td>O(n log n)<td>O(n log n)<td>O(n²)<td>O(log n) to O(n)<td>No<tr><td>Merge<td>O(n log n)<td>O(n log n)<td>O(n log n)<td>O(n)<td>Yes</table></div></main></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>CodeMotion — Learn Sorting</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+    <script defer src="js/learn.js"></script>
+</head>
+
+<body>
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>CodeMotion</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a class="hide-xs" href="index.html">Home</a>
+                <a href="sorting-topics.html">Sorting</a>
+                <a href="learn.html" aria-current="page">Learn</a>
+                <a class="hide-xs" href="sorting.html" data-sim-link>Simulator</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn theme-btn" onclick="theme()" aria-label="Change theme">Toggle theme</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-top">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a class="hide-xs" href="index.html">Home</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a href="sorting-topics.html">Sorting</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <span class="cur" id="crumb-algo">Learn</span>
+            </nav>
+            <a class="back-link" href="sorting-topics.html">← Back to Algorithms</a>
+        </div>
+
+        <div class="page-hero">
+            <h1>Learn Sorting Algorithms</h1>
+            <p>Clear explanations, step-by-step visual examples, complexities, and real-world trade-offs for Bubble,
+                Quick, and Merge sort.</p>
+        </div>
+
+        <div class="learn-tabs" role="tablist" aria-label="Choose algorithm">
+            <a class="btn btn-secondary" href="learn.html" data-filter="all">All Algorithms</a>
+            <a class="btn btn-secondary" href="learn.html?algo=bubble" data-filter="bubble">Bubble Sort</a>
+            <a class="btn btn-secondary" href="learn.html?algo=quick" data-filter="quick">Quick Sort</a>
+            <a class="btn btn-secondary" href="learn.html?algo=merge" data-filter="merge">Merge Sort</a>
+        </div>
+
+        <section class="learn-section" id="bubble" data-algo-section="bubble">
+            <div class="learn-header">
+                <div>
+                    <h2>Bubble Sort</h2>
+                    <p class="learn-tagline">Compare neighbours and push the biggest to the end.</p>
+                </div>
+                <span class="badge badge-available">Stable · In-Place</span>
+            </div>
+
+            <div class="learn-grid">
+                <div class="learn-block">
+                    <h3>Introduction &amp; Problem It Solves</h3>
+                    <p>Bubble sort takes an unsorted list and arranges its values in ascending order by repeatedly
+                        checking adjacent pairs and swapping them when the left value is larger. Real life: heavier
+                        things sinking to one end, one swap at a time.</p>
+                </div>
+                <div class="learn-block">
+                    <h3>Complexity</h3>
+                    <div class="stats">
+                        <span>Best: O(n)</span>
+                        <span>Average: O(n²)</span>
+                        <span>Worst: O(n²)</span>
+                        <span>Extra space: O(1)</span>
+                        <span>Stable: Yes</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="learn-block" style="margin-bottom:16px">
+                <h3>How It Works &amp; Visual Steps</h3>
+                <ol class="learn-steps">
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">1</span><span>Look at the first two
+                                numbers.</span></div>
+                        <div class="mini"><i style="height:38px;--c:var(--compare)">5</i><i
+                                style="height:20px;--c:var(--compare)">2</i><i style="height:32px">4</i></div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">2</span><span>If the left one is
+                                bigger, swap them.</span></div>
+                        <div class="mini"><i style="height:20px;--c:var(--swap)">2</i><i
+                                style="height:38px;--c:var(--swap)">5</i><i style="height:32px">4</i></div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">3</span><span>Move one place right
+                                and repeat.</span></div>
+                        <div class="mini"><i style="height:20px">2</i><i style="height:32px;--c:var(--swap)">4</i><i
+                                style="height:38px;--c:var(--swap)">5</i></div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">4</span><span>After each pass the
+                                biggest is fixed. Stop when a pass has no swaps.</span></div>
+                        <div class="mini"><i style="height:20px;--c:var(--sorted)">2</i><i
+                                style="height:32px;--c:var(--sorted)">4</i><i
+                                style="height:38px;--c:var(--sorted)">5</i></div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="learn-grid">
+                <div class="learn-block">
+                    <h3>Step-by-Step Example: 5, 2, 4, 1, 3</h3>
+                    <p>Pass 1: 2, 4, 1, 3, 5. Pass 2: 2, 1, 3, 4, 5. Pass 3: 1, 2, 3, 4, 5. Pass 4: no swaps, stop.</p>
+                </div>
+                <div class="learn-block">
+                    <h3>Best &amp; Worst Case</h3>
+                    <p><strong>Best case — O(n):</strong> An already sorted list finishes after one pass with zero
+                        swaps. <strong>Worst case — O(n²):</strong> A reversed list forces swaps across every pass.</p>
+                </div>
+            </div>
+
+            <div class="pros-cons">
+                <div class="learn-block">
+                    <h3>Advantages</h3>
+                    <ul>
+                        <li>Simple logic that is easy to trace and learn.</li>
+                        <li>Uses O(1) extra memory (in-place).</li>
+                        <li>Stable — equal values keep their original order.</li>
+                    </ul>
+                </div>
+                <div class="learn-block">
+                    <h3>Disadvantages</h3>
+                    <ul>
+                        <li>Slow O(n²) performance on large lists.</li>
+                        <li>Performs many repeated adjacent swaps.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="learn-cta">
+                <p><strong>When to use:</strong> small or nearly sorted lists, and learning.</p>
+                <a class="btn btn-primary" href="sorting.html?algo=bubble&arr=5,2,4,1,3">Try It Yourself →</a>
+            </div>
+        </section>
+
+        <section class="learn-section" id="quick" data-algo-section="quick">
+            <div class="learn-header">
+                <div>
+                    <h2>Quick Sort</h2>
+                    <p class="learn-tagline">Pick a pivot, put smaller values left and bigger values right.</p>
+                </div>
+                <span class="badge badge-available">Unstable · Divide &amp; Conquer</span>
+            </div>
+
+            <div class="learn-grid">
+                <div class="learn-block">
+                    <h3>Introduction &amp; Problem It Solves</h3>
+                    <p>Quick sort orders large lists efficiently in memory by partitioning values around a chosen pivot
+                        so the pivot lands in its final position, then sorting each side recursively. Real life: lining
+                        up by height around one chosen student.</p>
+                </div>
+                <div class="learn-block">
+                    <h3>Complexity</h3>
+                    <div class="stats">
+                        <span>Best: O(n log n)</span>
+                        <span>Average: O(n log n)</span>
+                        <span>Worst: O(n²)</span>
+                        <span>Extra space: O(log n) avg, O(n) worst</span>
+                        <span>Stable: No</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="learn-block" style="margin-bottom:16px">
+                <h3>How It Works &amp; Visual Steps</h3>
+                <ol class="learn-steps">
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">1</span><span>Choose the last value
+                                as pivot.</span></div>
+                        <div class="mini"><i style="height:38px">5</i><i style="height:20px">2</i><i
+                                style="height:32px">4</i><i style="height:14px">1</i><i
+                                style="height:26px;--c:var(--pivot)">3</i></div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">2</span><span>Move smaller values to
+                                the left.</span></div>
+                        <div class="mini"><i style="height:20px;--c:var(--swap)">2</i><i
+                                style="height:14px;--c:var(--swap)">1</i><i style="height:32px">4</i><i
+                                style="height:38px">5</i><i style="height:26px;--c:var(--pivot)">3</i></div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">3</span><span>Put the pivot between
+                                the two groups.</span></div>
+                        <div class="mini"><i style="height:20px">2</i><i style="height:14px">1</i><i
+                                style="height:26px;--c:var(--sorted)">3</i><i style="height:38px">5</i><i
+                                style="height:32px">4</i></div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">4</span><span>Do the same for each
+                                side.</span></div>
+                        <div class="mini"><i style="height:14px;--c:var(--sorted)">1</i><i
+                                style="height:20px;--c:var(--sorted)">2</i><i
+                                style="height:26px;--c:var(--sorted)">3</i><i
+                                style="height:32px;--c:var(--sorted)">4</i><i
+                                style="height:38px;--c:var(--sorted)">5</i></div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="learn-grid">
+                <div class="learn-block">
+                    <h3>Step-by-Step Example: 5, 2, 4, 1, 3</h3>
+                    <p>Pivot 3 gives 2, 1, 3, 5, 4. Sorting the left (2, 1) gives 1, 2. Sorting the right (5, 4) gives
+                        4, 5.</p>
+                </div>
+                <div class="learn-block">
+                    <h3>Best &amp; Worst Case</h3>
+                    <p><strong>Best / Average — O(n log n):</strong> Balanced partitions cut the problem roughly in half
+                        each time. <strong>Worst case — O(n²):</strong> Picking the smallest or largest pivot repeatedly
+                        (e.g. an already sorted list with last-element pivot) creates unbalanced splits.</p>
+                </div>
+            </div>
+
+            <div class="pros-cons">
+                <div class="learn-block">
+                    <h3>Advantages</h3>
+                    <ul>
+                        <li>Very fast O(n log n) average performance in practice.</li>
+                        <li>Partitions in place without allocating full array copies.</li>
+                    </ul>
+                </div>
+                <div class="learn-block">
+                    <h3>Disadvantages</h3>
+                    <ul>
+                        <li>Worst-case time drops to O(n²) with poor pivots.</li>
+                        <li>Not stable — swaps can reorder equal values.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="learn-cta">
+                <p><strong>When to use:</strong> large lists in memory when average speed matters.</p>
+                <a class="btn btn-primary" href="sorting.html?algo=quick&arr=5,2,4,1,3">Try It Yourself →</a>
+            </div>
+        </section>
+
+        <section class="learn-section" id="merge" data-algo-section="merge">
+            <div class="learn-header">
+                <div>
+                    <h2>Merge Sort</h2>
+                    <p class="learn-tagline">Split into halves, then merge the sorted halves.</p>
+                </div>
+                <span class="badge badge-available">Stable · Guaranteed O(n log n)</span>
+            </div>
+
+            <div class="learn-grid">
+                <div class="learn-block">
+                    <h3>Introduction &amp; Problem It Solves</h3>
+                    <p>Merge sort solves sorting reliably by breaking the problem down until every subarray is trivially
+                        sorted (size 1), then combining sorted runs in linear time. Real life: combining two sorted
+                        piles of exam papers.</p>
+                </div>
+                <div class="learn-block">
+                    <h3>Complexity</h3>
+                    <div class="stats">
+                        <span>Best: O(n log n)</span>
+                        <span>Average: O(n log n)</span>
+                        <span>Worst: O(n log n)</span>
+                        <span>Extra space: O(n)</span>
+                        <span>Stable: Yes</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="learn-block" style="margin-bottom:16px">
+                <h3>How It Works &amp; Visual Steps</h3>
+                <ol class="learn-steps">
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">1</span><span>Split in the
+                                middle.</span></div>
+                        <div class="mini"><i style="height:38px;--c:var(--left)">5</i><i
+                                style="height:20px;--c:var(--left)">2</i><i style="height:32px;--c:var(--right)">4</i>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">2</span><span>Keep splitting until
+                                each part has one item.</span></div>
+                        <div class="mini"><i style="height:38px;--c:var(--left)">5</i><i
+                                style="height:20px;--c:var(--right)">2</i></div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">3</span><span>Compare the front items
+                                and take the smaller.</span></div>
+                        <div class="mini"><i style="height:20px;--c:var(--compare)">2</i><i
+                                style="height:38px;--c:var(--compare)">5</i></div>
+                    </li>
+                    <li>
+                        <div class="learn-step-label"><span class="learn-step-num">4</span><span>Keep merging until one
+                                list remains.</span></div>
+                        <div class="mini"><i style="height:20px;--c:var(--sorted)">2</i><i
+                                style="height:32px;--c:var(--sorted)">4</i><i
+                                style="height:38px;--c:var(--sorted)">5</i></div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="learn-grid">
+                <div class="learn-block">
+                    <h3>Step-by-Step Example: 5, 2, 4, 1, 3</h3>
+                    <p>Split 5, 2, 4 | 1, 3. Left becomes 2, 4, 5 and right becomes 1, 3. Merged: 1, 2, 3, 4, 5.</p>
+                </div>
+                <div class="learn-block">
+                    <h3>Best &amp; Worst Case</h3>
+                    <p><strong>Best, Average &amp; Worst — O(n log n):</strong> Every input is split in exact halves and
+                        merged across log n levels, so runtime is predictable regardless of starting order.</p>
+                </div>
+            </div>
+
+            <div class="pros-cons">
+                <div class="learn-block">
+                    <h3>Advantages</h3>
+                    <ul>
+                        <li>Guaranteed O(n log n) time on every input.</li>
+                        <li>Stable — equal values preserve their left-to-right order.</li>
+                    </ul>
+                </div>
+                <div class="learn-block">
+                    <h3>Disadvantages</h3>
+                    <ul>
+                        <li>Requires O(n) extra space for the merge output row.</li>
+                        <li>Splits and copies even when input is already sorted.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="site-footer">
+                <div class="footer-inner">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span>CodeMotion</span>
+                    </a>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="sorting-topics.html">Sorting</a>
+                        <a href="learn.html">Learn</a>
+                        <a href="sorting.html">Simulator</a>
+                    </div>
+                </div>
+            </footer>
+</body>
+
+</html>

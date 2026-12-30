@@ -1,19 +1,45 @@
 const TOPICS=[
   {
     title:'Sorting',
-    desc:'Bubble, Quick, Merge',
+    desc:'Build intuition for how arrays are ordered using step-by-step comparisons, swaps, partitions, and recursive merges.',
+    items:['Bubble Sort','Quick Sort','Merge Sort'],
     featured:true,
+    bars:[
+      {h:34,c:'var(--sorted)'},
+      {h:50,c:'var(--sorted)'},
+      {h:64,c:'var(--compare)'},
+      {h:44,c:'var(--swap)'},
+      {h:80,c:'var(--bar)'},
+      {h:96,c:'var(--bar)'},
+      {h:58,c:'var(--pivot)'}
+    ],
     actions:[
-      {label:'Simulate',href:'sorting.html',primary:true},
-      {label:'Read',href:'learn.html'}
+      {label:'Explore Sorting →',href:'sorting-topics.html',primary:true},
+      {label:'Open Simulator',href:'sorting.html'}
     ]
-  },
-  {title:'Searching',desc:'Binary and linear search',soon:true},
-  {title:'Stacks and queues',desc:'LIFO and FIFO basics',soon:true},
-  {title:'Trees',desc:'Traversals and BSTs',soon:true}
+  }
 ];
-document.getElementById('topics').innerHTML=TOPICS.map(t=>{
-  if(t.soon)return `<article class="card topic soon" aria-disabled="true"><span class="badge">Coming soon</span><h3>${t.title}</h3><p>${t.desc}</p></article>`;
-  const btns=t.actions.map(a=>`<a class="btn${a.primary?' primary':''}" href="${a.href}">${a.label}</a>`).join('');
-  return `<article class="card topic${t.featured?' featured':''}"><h3>${t.title}</h3><p>${t.desc}</p><div class="row">${btns}</div></article>`;
+
+document.getElementById('topics-grid').innerHTML=TOPICS.map(t=>{
+  const chips=t.items.map(i=>`<li class="chip">${i}</li>`).join('');
+  if(t.soon){
+    return `<article class="topic-card soon" aria-disabled="true">
+      <div class="topic-top"><h3>${t.title}</h3><span class="badge badge-soon">Coming Soon</span></div>
+      <p>${t.desc}</p>
+      <ul class="topic-list">${chips}</ul>
+    </article>`;
+  }
+  const preview=t.bars?`<div class="featured-mini" aria-hidden="true">${t.bars.map(b=>`<i style="height:${b.h}%;--c:${b.c}"></i>`).join('')}</div>`:'';
+  const btns=t.actions.map(a=>`<a class="btn ${a.primary?'btn-primary':'btn-secondary'}" href="${a.href}">${a.label}</a>`).join('');
+  return `<article class="topic-card${t.featured?' featured':''}">
+    <div class="featured-grid">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="topic-top"><h3>${t.title}</h3><span class="badge badge-available">Available</span></div>
+        <p>${t.desc}</p>
+        <ul class="topic-list">${chips}</ul>
+        <div class="topic-actions">${btns}</div>
+      </div>
+      ${preview}
+    </div>
+  </article>`;
 }).join('');
